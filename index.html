@@ -1,0 +1,1134 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Física y Ciencias de la Tierra: Ondas, Mecánica y Circuitos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, #graph-container img, .option-graph-canvas-container svg, .option-graph-canvas-container img {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        
+        #hints-container { margin-top: 1.5em; border-top: 1px dashed var(--border-color); padding-top: 1.5em; display: flex; flex-direction: column; gap: 0.5em; }
+        .hint-button { width: 100%; padding: 10px; background-color: var(--primary-light); border: 1px solid var(--primary-color); color: var(--primary-dark); border-radius: 8px; cursor: pointer; transition: background-color 0.2s; font-weight: 500; }
+        .hint-button:hover { background-color: #dbeafe; }
+        .hint-button:disabled { background-color: #e5e7eb; border-color: var(--border-color); color: var(--secondary-color); cursor: not-allowed; }
+        .hint-content { padding: 12px; background-color: #f3f4f6; border-radius: 8px; font-size: 0.95em; color: var(--text-color); animation: fadeIn 0.3s; }
+
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Cuestionario de Física y Ciencias de la Tierra: Ondas, Mecánica y Circuitos</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="hints-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+
+    function renderDiagram(diagram) {
+        if (!diagram) return '';
+        if (diagram.type === 'raster') {
+            return `<img src="${diagram.src}" alt="Diagrama" style="max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" />`;
+        }
+        return '';
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1759081715747-0": {
+    "title": "Ondas y Óptica",
+    "key_concepts_html": " <p>Esta sección aborda conceptos fundamentales de las <strong>ondas</strong>, incluyendo su propagación y las propiedades de la luz.</p> <ul> <li><strong>Ecuación Fundamental de Onda:</strong> La relación entre la velocidad de propagación (\n        <span class=\"latex-formula\">\\(v\\)</span>\n        ), la longitud de onda (\n        <span class=\"latex-formula\">\\(\\lambda\\)</span>\n        ) y la frecuencia (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) es esencial: \n        <span class=\"latex-formula\">\\(v = \\lambda f\\)</span>\n        . Al cambiar de medio, la <strong>frecuencia (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) permanece constante</strong>, mientras que la velocidad (\n        <span class=\"latex-formula\">\\(v\\)</span>\n        ) y la longitud de onda (\n        <span class=\"latex-formula\">\\(\\lambda\\)</span>\n        ) pueden cambiar.</li> <li><strong>Óptica Geométrica - Espejos Cóncavos:</strong> La formación de imágenes en espejos cóncavos depende de la posición del objeto respecto al foco (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) y al centro de curvatura (\n        <span class=\"latex-formula\">\\(C = 2f\\)</span>\n        ). Un objeto situado entre \n        <span class=\"latex-formula\">\\(f\\)</span>\n        y \n        <span class=\"latex-formula\">\\(C\\)</span>\n        formará una imagen <strong>real, invertida y de mayor tamaño</strong>.</li> <li><strong>Óptica Geométrica - Refracción (Ley de Snell):</strong> Cuando la luz pasa de un medio a otro, su dirección cambia si los índices de refracción son diferentes. La <strong>Ley de Snell</strong> se expresa como \n        <span class=\"latex-formula\">\\(n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2\\)</span>\n        . Si la luz pasa de un medio menos denso a uno más denso (es decir, de un \n        <span class=\"latex-formula\">\\(n\\)</span>\n        menor a uno mayor), el rayo se <strong>dobla hacia la normal</strong>, y su velocidad disminuye (\n        <span class=\"latex-formula\">\\(n = c/v\\)</span>\n        ).</li> <li><strong>Óptica - Percepción del Color:</strong> El color que percibimos de un objeto es la longitud de onda de luz que este <strong>refleja</strong>. Si un objeto solo puede reflejar el color rojo y se le ilumina con luz azul, absorberá la luz azul y no reflejará ninguna luz visible, por lo que se verá <strong>negro</strong>.</li> </ul> ",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1759081715747-1": {
+    "title": "Mecánica (Dinámica y Fricción)",
+    "key_concepts_html": " <p>Esta sección se centra en la <strong>dinámica del movimiento</strong> y las <strong>fuerzas de fricción</strong>, aplicando las Leyes de Newton a diversos escenarios.</p> <ul> <li><strong>Segunda Ley de Newton:</strong> La fuerza neta (\n        <span class=\"latex-formula\">\\(\\Sigma F\\)</span>\n        ) que actúa sobre un objeto es igual al producto de su masa (\n        <span class=\"latex-formula\">\\(m\\)</span>\n        ) y su aceleración (\n        <span class=\"latex-formula\">\\(a\\)</span>\n        ): \n        <span class=\"latex-formula\">\\(\\Sigma F = ma\\)</span>\n        . Esto es fundamental para analizar el movimiento y las fuerzas.</li> <li><strong>Fuerza de Roce Cinético (\n        <span class=\"latex-formula\">\\(f_k\\)</span>\n        ):</strong> Se opone al movimiento de un objeto cuando este ya está en movimiento. Su magnitud es proporcional a la fuerza normal (\n        <span class=\"latex-formula\">\\(N\\)</span>\n        ) que la superficie ejerce sobre el objeto: \n        <span class=\"latex-formula\">\\(f_k = \\mu_k N\\)</span>\n        , donde \n        <span class=\"latex-formula\">\\(\\mu_k\\)</span>\n        es el coeficiente de roce cinético. En un plano horizontal, \n        <span class=\"latex-formula\">\\(N = mg\\)</span>\n        .</li> <li><strong>Fuerza de Roce Estático (\n        <span class=\"latex-formula\">\\(f_s\\)</span>\n        ):</strong> Actúa para evitar el inicio del movimiento. Es una fuerza variable que se ajusta para ser igual y opuesta a la fuerza aplicada, hasta un valor máximo: \n        <span class=\"latex-formula\">\\(f_{s,max} = \\mu_s N\\)</span>\n        . Si un objeto está en reposo bajo una fuerza aplicada, la fuerza de roce estático es igual a esa fuerza aplicada, pero no necesariamente su valor máximo. Por lo tanto, el coeficiente de roce estático (\n        <span class=\"latex-formula\">\\(\\mu_s\\)</span>\n        ) solo se puede determinar si el objeto está <strong>a punto de moverse</strong> o ya en movimiento.</li> <li><strong>Ley de Hooke (Fuerza Elástica):</strong> La fuerza ejercida por un resorte (\n        <span class=\"latex-formula\">\\(F_e\\)</span>\n        ) es proporcional a su deformación (\n        <span class=\"latex-formula\">\\(x\\)</span>\n        ): \n        <span class=\"latex-formula\">\\(F_e = kx\\)</span>\n        . Es importante considerar la dirección de la fuerza elástica; si un resorte empuja un objeto, está comprimido; si lo jala, está estirado.</li> <li><strong>Sistemas de Masas Conectadas:</strong> Para analizar sistemas con poleas y cuerdas ideales, se puede aplicar la Segunda Ley de Newton al sistema completo. La fuerza neta que impulsa el sistema se divide por la masa total que está siendo acelerada.</li> </ul> ",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1759081715747-2": {
+    "title": "Ciencias de la Tierra",
+    "key_concepts_html": " <p>Esta sección explora el <strong>modelo dinámico de las capas de la Tierra</strong> y los principios de la <strong>tectónica de placas</strong>.</p> <ul> <li><strong>Estructura Dinámica de la Tierra:</strong> La Tierra se divide en capas con diferentes propiedades mecánicas. La <strong>astenosfera</strong> es una capa plástica y semifluida del manto superior. Es crucial porque sobre ella \"flotan\" y se mueven las placas litosféricas rígidas.</li> <li><strong>Convección en la Astenosfera:</strong> El calor proveniente del núcleo y manto inferior genera <strong>corrientes de convección</strong> en la astenosfera. Estas corrientes son el principal motor que impulsa el <strong>movimiento de las placas tectónicas</strong> en la superficie.</li> <li><strong>Tectónica de Placas - Tipos de Bordes:</strong> Los bordes de las placas se clasifican según el movimiento relativo entre ellas: <ul> <li><strong>Bordes Divergentes (\n        <span class=\"latex-formula\">\\(\\leftarrow \\rightarrow\\)</span>\n        ):</strong> Las placas se separan, creando nueva corteza.</li> <li><strong>Bordes Convergentes (\n        <span class=\"latex-formula\">\\(\\rightarrow \\leftarrow\\)</span>\n        ):</strong> Las placas chocan, lo que puede resultar en subducción o colisión continental.</li> <li><strong>Bordes Transformantes (\n        <span class=\"latex-formula\">\\(\\uparrow \\downarrow\\)</span>\n        ):</strong> Las placas se deslizan lateralmente una respecto a la otra, sin crear ni destruir corteza.</li> </ul> </li> </ul> ",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1759081715747-3": {
+    "title": "Circuitos Eléctricos",
+    "key_concepts_html": " <p>Esta sección cubre los principios fundamentales de los <strong>circuitos eléctricos</strong>, incluyendo la Ley de Ohm y el comportamiento de resistencias en serie y paralelo, así como la función de componentes básicos.</p> <ul> <li><strong>Ley de Ohm:</strong> Relaciona el voltaje (\n        <span class=\"latex-formula\">\\(V\\)</span>\n        ), la corriente (\n        <span class=\"latex-formula\">\\(I\\)</span>\n        ) y la resistencia (\n        <span class=\"latex-formula\">\\(R\\)</span>\n        ): \n        <span class=\"latex-formula\">\\(V = IR\\)</span>\n        .</li> <li><strong>Resistencias en Serie:</strong> <ul> <li>La <strong>corriente (\n        <span class=\"latex-formula\">\\(I\\)</span>\n        ) es la misma</strong> a través de cada resistencia.</li> <li>El <strong>voltaje total</strong> es la suma de los voltajes individuales: \n        <span class=\"latex-formula\">\\(V_{total} = V_1 + V_2 + \\dots\\)</span>\n        .</li> <li>La <strong>resistencia equivalente (\n        <span class=\"latex-formula\">\\(R_{eq}\\)</span>\n        )</strong> es la suma de las resistencias individuales: \n        <span class=\"latex-formula\">\\(R_{eq} = R_1 + R_2 + \\dots\\)</span>\n        .</li> </ul> </li> <li><strong>Resistencias en Paralelo:</strong> <ul> <li>El <strong>voltaje (\n        <span class=\"latex-formula\">\\(V\\)</span>\n        ) es el mismo</strong> a través de cada rama y es igual al voltaje de la fuente.</li> <li>La <strong>corriente total</strong> es la suma de las corrientes en cada rama: \n        <span class=\"latex-formula\">\\(I_{total} = I_1 + I_2 + \\dots\\)</span>\n        .</li> <li>La <strong>resistencia equivalente (\n        <span class=\"latex-formula\">\\(R_{eq}\\)</span>\n        )</strong> se calcula como: \n        <span class=\"latex-formula\">\\(1/R_{eq} = 1/R_1 + 1/R_2 + \\dots\\)</span>\n        . Para dos resistencias, \n        <span class=\"latex-formula\">\\(R_{eq} = (R_1 R_2) / (R_1 + R_2)\\)</span>\n        .</li> </ul> </li> <li><strong>Circuitos Mixtos:</strong> Se resuelven combinando las reglas de serie y paralelo para reducir el circuito a una resistencia equivalente total.</li> <li><strong>Componentes Eléctricos:</strong> Un <strong>interruptor</strong> es un dispositivo diseñado para abrir o cerrar un circuito, controlando el flujo de corriente.</li> </ul> ",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "text": "Una onda lumínica de \n        <span class=\"latex-formula\">\\(500\\,\\text{nm}\\)</span>\n        de longitud de onda viaja a una velocidad de \n        <span class=\"latex-formula\">\\(300.000.000\\,\\text{m/s}\\)</span>\n        . ¿Qué frecuencia tiene la onda?",
+    "options": [
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(5,0 \\cdot 10^7\\,\\text{Hz}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(6,0 \\cdot 10^7\\,\\text{Hz}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(6,0 \\cdot 10^{14}\\,\\text{Hz}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(6,0 \\cdot 10^{-14}\\,\\text{Hz}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,6 \\cdot 10^{10}\\,\\text{Hz}\\)</span>\n        "
+      }
+    ],
+    "correct": 2,
+    "explanation": "La relación fundamental entre la velocidad (\n        <span class=\"latex-formula\">\\(v\\)</span>\n        ), longitud de onda (\n        <span class=\"latex-formula\">\\(\\lambda\\)</span>\n        ) y frecuencia (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) de una onda es \n        <span class=\"latex-formula\">\\(v = \\lambda f\\)</span>\n        . Primero, la longitud de onda debe convertirse a metros: \n        <span class=\"latex-formula\">\\(500\\,\\text{nm} = 500 \\times 10^{-9}\\,\\text{m} = 5 \\times 10^{-7}\\,\\text{m}\\)</span>\n        . Despejando la frecuencia, \n        <span class=\"latex-formula\">\\(f = v / \\lambda = (3 \\times 10^8\\,\\text{m/s}) / (5 \\times 10^{-7}\\,\\text{m}) = 0,6 \\times 10^{15}\\,\\text{Hz} = 6,0 \\times 10^{14}\\,\\text{Hz}\\)</span>\n        .",
+    "hints": [
+      "¿Qué ley fundamental relaciona la velocidad de una onda, su longitud de onda y su frecuencia?",
+      "Recuerda que la velocidad es \n        <span class=\"latex-formula\">\\(v\\)</span>\n        , la longitud de onda es \n        <span class=\"latex-formula\">\\(\\lambda\\)</span>\n        , y la frecuencia es \n        <span class=\"latex-formula\">\\(f\\)</span>\n        . La relación es \n        <span class=\"latex-formula\">\\(v = \\lambda f\\)</span>\n        . Antes de calcular, convierte la longitud de onda de nanómetros a metros: \n        <span class=\"latex-formula\">\\(1\\,\\text{nm} = 10^{-9}\\,\\text{m}\\)</span>\n        .",
+      "Una vez convertida la longitud de onda, despeja la frecuencia: \n        <span class=\"latex-formula\">\\(f = v / \\lambda\\)</span>\n        . Sustituye \n        <span class=\"latex-formula\">\\(v = 3 \\times 10^8\\,\\text{m/s}\\)</span>\n        y la longitud de onda convertida."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "1",
+    "internalId": "q-1759081715747-0.747012275399405",
+    "id": "q-ai-cat-1759081715747-0-0"
+  },
+  {
+    "text": "Frente a un espejo cóncavo se coloca un objeto a \n        <span class=\"latex-formula\">\\(1,5f\\)</span>\n        , donde \n        <span class=\"latex-formula\">\\(f\\)</span>\n        corresponde a la distancia focal del espejo. ¿Cómo es la imagen que forma el espejo?",
+    "options": [
+      {
+        "text": "De igual tamaño, real e invertida respecto del objeto."
+      },
+      {
+        "text": "De menor tamaño, real e invertida respecto del objeto."
+      },
+      {
+        "text": "De mayor tamaño, virtual y derecha respecto del objeto."
+      },
+      {
+        "text": "De mayor tamaño, real y derecha respecto del objeto."
+      },
+      {
+        "text": "De mayor tamaño, real e invertida respecto del objeto."
+      }
+    ],
+    "correct": 4,
+    "explanation": "La posición del objeto a \n        <span class=\"latex-formula\">\\(1,5f\\)</span>\n        lo sitúa entre el foco (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) y el centro de curvatura (\n        <span class=\"latex-formula\">\\(C = 2f\\)</span>\n        ) de un espejo cóncavo. Para cualquier objeto ubicado en esta región, la óptica geométrica predice que la imagen formada será real (formada por la intersección de rayos de luz), invertida (debajo del eje óptico) y de mayor tamaño que el objeto.",
+    "hints": [
+      "¿Cuáles son las características (real/virtual, invertida/derecha, tamaño) de la imagen formada por un espejo cóncavo cuando el objeto está entre el foco y el centro de curvatura?",
+      "La distancia focal es \n        <span class=\"latex-formula\">\\(f\\)</span>\n        , y el centro de curvatura es \n        <span class=\"latex-formula\">\\(C = 2f\\)</span>\n        . El objeto está a \n        <span class=\"latex-formula\">\\(1,5f\\)</span>\n        , lo que significa que está ubicado entre \n        <span class=\"latex-formula\">\\(f\\)</span>\n        y \n        <span class=\"latex-formula\">\\(C\\)</span>\n        . Considera el trazado de rayos para un objeto en esta posición.",
+      "Un rayo que va paralelo al eje principal se refleja pasando por \n        <span class=\"latex-formula\">\\(f\\)</span>\n        . Un rayo que pasa por \n        <span class=\"latex-formula\">\\(f\\)</span>\n        se refleja paralelo al eje principal. Si el objeto está entre \n        <span class=\"latex-formula\">\\(f\\)</span>\n        y \n        <span class=\"latex-formula\">\\(C\\)</span>\n        , ¿dónde se intersectan los rayos reflejados? ¿Cómo es la imagen resultante?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "2",
+    "internalId": "q-1759081715747-0.7640495690922249",
+    "id": "q-ai-cat-1759081715747-0-1"
+  },
+  {
+    "text": "Una onda electromagnética viaja por un medio denominado como medio 1 con una longitud de onda \n        <span class=\"latex-formula\">\\(\\lambda_1\\)</span>\n        y una velocidad \n        <span class=\"latex-formula\">\\(v_1\\)</span>\n        . Esta pasa a un llamado medio 2 donde se propaga con una longitud de onda \n        <span class=\"latex-formula\">\\(\\lambda_2\\)</span>\n        y una velocidad \n        <span class=\"latex-formula\">\\(v_2\\)</span>\n        . Al respecto ¿Cuál es una correcta expresión para la frecuencia de esta onda?",
+    "options": [
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(v_2/\\lambda_2\\)</span>\n        en el segundo medio."
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(v_1/\\lambda_1\\)</span>\n        en el primer medio."
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(v_1/\\lambda_1\\)</span>\n        en ambos medios."
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(v_2/\\lambda_2\\)</span>\n        en ambos medios."
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(\\lambda_1/\\lambda_2\\)</span>\n        en ambos medios."
+      }
+    ],
+    "correct": 2,
+    "explanation": "Una propiedad fundamental de las ondas es que su frecuencia está determinada únicamente por la fuente que la emite. Por lo tanto, cuando una onda cambia de medio, su frecuencia (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) permanece constante. Aunque su velocidad (\n        <span class=\"latex-formula\">\\(v\\)</span>\n        ) y longitud de onda (\n        <span class=\"latex-formula\">\\(\\lambda\\)</span>\n        ) cambian, su relación (\n        <span class=\"latex-formula\">\\(v/\\lambda\\)</span>\n        ) debe mantenerse igual en ambos medios, ya que esta relación define a la frecuencia.",
+    "hints": [
+      "¿Qué propiedad de una onda se mantiene constante cuando esta pasa de un medio a otro?",
+      "La velocidad y la longitud de onda de una onda pueden cambiar al pasar de un medio a otro, pero hay una magnitud que depende únicamente de la fuente de la onda y no del medio de propagación. Esta magnitud es la frecuencia, y su relación es \n        <span class=\"latex-formula\">\\(f = v/\\lambda\\)</span>\n        .",
+      "Si la frecuencia (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) es constante en ambos medios, ¿cómo se relaciona \n        <span class=\"latex-formula\">\\(v_1/\\lambda_1\\)</span>\n        con \n        <span class=\"latex-formula\">\\(v_2/\\lambda_2\\)</span>\n        ? ¿Qué opción refleja mejor esta constancia?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "3",
+    "internalId": "q-1759081715747-0.2895810289311421",
+    "id": "q-ai-cat-1759081715747-0-2"
+  },
+  {
+    "text": "Un rayo de luz monocromático incide sobre la superficie del mar desde el aire con un ángulo de \n        <span class=\"latex-formula\">\\(30^\\circ\\)</span>\n        con respecto a la normal. ¿Qué se puede afirmar del rayo refractado?",
+    "options": [
+      {
+        "text": "Se refractará con un ángulo menor a \n        <span class=\"latex-formula\">\\(30^\\circ\\)</span>\n        con respecto a la normal y se propagará con una velocidad menor que en el aire."
+      },
+      {
+        "text": "Se refractará con un ángulo mayor a \n        <span class=\"latex-formula\">\\(30^\\circ\\)</span>\n        con respecto a la normal y se propagará con una velocidad menor que en el aire."
+      },
+      {
+        "text": "Se refractará con un ángulo igual a \n        <span class=\"latex-formula\">\\(30^\\circ\\)</span>\n        con respecto a la normal y se propagará con una velocidad menor que en el aire."
+      },
+      {
+        "text": "Se refractará con un ángulo mayor a \n        <span class=\"latex-formula\">\\(30^\\circ\\)</span>\n        con respecto a la normal y se propagará con una velocidad mayor que en el aire."
+      },
+      {
+        "text": "Se refractará con un ángulo mayor a \n        <span class=\"latex-formula\">\\(30^\\circ\\)</span>\n        con respecto a la normal y se propagará con una velocidad mayor que en el aire."
+      }
+    ],
+    "correct": 0,
+    "explanation": "La luz pasa del aire (menor índice de refracción, \n        <span class=\"latex-formula\">\\(n \\approx 1\\)</span>\n        ) al agua (mayor índice de refracción, \n        <span class=\"latex-formula\">\\(n \\approx 1,33\\)</span>\n        ). Según la Ley de Snell, al pasar a un medio ópticamente más denso, el rayo de luz se desvía \"hacia\" la normal, resultando en un ángulo de refracción menor que el de incidencia. Además, la velocidad de la luz en un medio (\n        <span class=\"latex-formula\">\\(v\\)</span>\n        ) es inversamente proporcional a su índice de refracción (\n        <span class=\"latex-formula\">\\(n\\)</span>\n        ) (\n        <span class=\"latex-formula\">\\(v = c/n\\)</span>\n        ), por lo que viajará más lento en el agua que en el aire.",
+    "hints": [
+      "¿Cómo cambia la velocidad de la luz y la dirección de un rayo cuando pasa de un medio menos denso (aire) a uno más denso (agua)?",
+      "Recuerda la Ley de Snell: \n        <span class=\"latex-formula\">\\(n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2\\)</span>\n        . El aire tiene un índice de refracción menor que el agua (\n        <span class=\"latex-formula\">\\(n_{\\text{aire}} < n_{\\text{agua}}\\)</span>\n        ). Esto significa que si \n        <span class=\"latex-formula\">\\(n_1 < n_2\\)</span>\n        , entonces \n        <span class=\"latex-formula\">\\(\\sin \\theta_1 > \\sin \\theta_2\\)</span>\n        , lo que implica \n        <span class=\"latex-formula\">\\(\\theta_1 > \\theta_2\\)</span>\n        .",
+      "Si el rayo va del aire al agua (de un medio con menor \n        <span class=\"latex-formula\">\\(n\\)</span>\n        a uno con mayor \n        <span class=\"latex-formula\">\\(n\\)</span>\n        ), el rayo se 'dobla' hacia la normal. ¿Qué significa esto para el ángulo de refracción comparado con el ángulo de incidencia de \n        <span class=\"latex-formula\">\\(30^\\circ\\)</span>\n        ? Además, ¿cómo afecta un mayor índice de refracción a la velocidad de la luz en ese medio?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "4",
+    "internalId": "q-1759081715747-0.6778170488171721",
+    "id": "q-ai-cat-1759081715747-0-3"
+  },
+  {
+    "text": "Un cuerpo perfectamente rojo dentro de una habitación es iluminado por un haz de luz monocromático azul. En esta situación el objeto se verá:",
+    "options": [
+      {
+        "text": "Rojo."
+      },
+      {
+        "text": "Blanco."
+      },
+      {
+        "text": "Azul."
+      },
+      {
+        "text": "Magenta."
+      },
+      {
+        "text": "Negro."
+      }
+    ],
+    "correct": 4,
+    "explanation": "El color que percibimos de un objeto depende de la luz que este refleja. Un objeto \"rojo\" absorbe la mayoría de las longitudes de onda y refleja principalmente la roja. Si se ilumina con luz azul pura, no hay luz roja que pueda reflejar. El objeto absorberá la luz azul y no reflejará ninguna luz visible, por lo que se percibirá como negro.",
+    "hints": [
+      "¿De qué depende el color que percibimos de un objeto?",
+      "Un objeto 'rojo' significa que absorbe todas las longitudes de onda de la luz visible excepto el rojo, que lo refleja. Si la única luz que incide sobre él es azul, ¿hay alguna luz roja para que pueda reflejar?",
+      "Si el objeto rojo solo puede reflejar luz roja, y la luz azul incide sobre él, el objeto absorberá la luz azul. Como no hay luz roja para reflejar, el objeto no enviará ninguna luz visible a tus ojos. ¿Cómo percibimos la ausencia de luz?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "5",
+    "internalId": "q-1759081715747-0.11975988114209424",
+    "id": "q-ai-cat-1759081715747-0-4"
+  },
+  {
+    "text": "Un objeto de \n        <span class=\"latex-formula\">\\(10\\,\\text{kg}\\)</span>\n        se mueve sobre un plano horizontal con una rapidez para un instante de \n        <span class=\"latex-formula\">\\(20\\,\\text{m/s}\\)</span>\n        . Si sobre el cuerpo solo ejercen fuerzas la gravedad y la superficie, y se sabe que su aceleración es de \n        <span class=\"latex-formula\">\\(2\\,\\text{m/s}^2\\)</span>\n        , ¿Cuál es el coeficiente de roce cinético entre la superficie y el cuerpo?",
+    "options": [
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,1\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,2\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,3\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,4\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,5\\)</span>\n        "
+      }
+    ],
+    "correct": 1,
+    "explanation": "La aceleración del objeto (\n        <span class=\"latex-formula\">\\(a = 2\\,\\text{m/s}^2\\)</span>\n        ) es causada por una fuerza neta. Como se mueve en un plano horizontal y las únicas fuerzas horizontales son las de la superficie (roce), la fuerza neta es la fuerza de roce cinético (\n        <span class=\"latex-formula\">\\(f_k\\)</span>\n        ). Usando la Segunda Ley de Newton, \n        <span class=\"latex-formula\">\\(f_k = ma = (10\\,\\text{kg})(2\\,\\text{m/s}^2) = 20\\,\\text{N}\\)</span>\n        . La fuerza normal (\n        <span class=\"latex-formula\">\\(N\\)</span>\n        ) en un plano horizontal es igual al peso, \n        <span class=\"latex-formula\">\\(N = mg = (10\\,\\text{kg})(10\\,\\text{m/s}^2) = 100\\,\\text{N}\\)</span>\n        . Finalmente, el coeficiente de roce cinético es \n        <span class=\"latex-formula\">\\(\\mu_k = f_k / N = 20\\,\\text{N} / 100\\,\\text{N} = 0,2\\)</span>\n        .",
+    "hints": [
+      "¿Qué fuerzas actúan sobre el objeto en el plano horizontal y cuál es la relación entre la fuerza neta, la masa y la aceleración?",
+      "Primero, usa la Segunda Ley de Newton (\n        <span class=\"latex-formula\">\\(\\Sigma F = ma\\)</span>\n        ) para encontrar la fuerza neta que causa la aceleración. Esta fuerza neta será la fuerza de roce cinético (\n        <span class=\"latex-formula\">\\(f_k\\)</span>\n        ). Luego, calcula la fuerza normal (\n        <span class=\"latex-formula\">\\(N\\)</span>\n        ), que en un plano horizontal es igual al peso (\n        <span class=\"latex-formula\">\\(mg\\)</span>\n        ).",
+      "Una vez que tengas \n        <span class=\"latex-formula\">\\(f_k\\)</span>\n        y \n        <span class=\"latex-formula\">\\(N\\)</span>\n        , puedes usar la definición de la fuerza de roce cinético, \n        <span class=\"latex-formula\">\\(f_k = \\mu_k N\\)</span>\n        , para despejar el coeficiente de roce cinético (\n        <span class=\"latex-formula\">\\(\\mu_k\\)</span>\n        ). Considera \n        <span class=\"latex-formula\">\\(g = 10\\,\\text{m/s}^2\\)</span>\n        ."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "6",
+    "internalId": "q-1759081715747-0.9001293419852744",
+    "id": "q-ai-cat-1759081715747-1-0"
+  },
+  {
+    "text": "El cuerpo de \n        <span class=\"latex-formula\">\\(10\\,\\text{kg}\\)</span>\n        de la figura se encuentra en reposo solo bajo la acción de las fuerzas hechas por la superficie, la gravedad y la fuerza de \n        <span class=\"latex-formula\">\\(40\\,\\text{N}\\)</span>\n        . Al respecto, el coeficiente de roce estático entre el cuerpo y la superficie tiene un valor de:",
+    "options": [
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,1\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,2\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,3\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0,4\\)</span>\n        "
+      },
+      {
+        "text": "No se puede determinar."
+      }
+    ],
+    "correct": 4,
+    "explanation": "La fuerza de roce estático (\n        <span class=\"latex-formula\">\\(f_s\\)</span>\n        ) es variable y se ajusta para ser igual y opuesta a la fuerza aplicada (\n        <span class=\"latex-formula\">\\(40\\,\\text{N}\\)</span>\n        ), siempre y cuando no exceda su valor máximo (\n        <span class=\"latex-formula\">\\(f_{s,max} = \\mu_s N\\)</span>\n        ). El hecho de que el cuerpo esté en reposo con una fuerza aplicada de \n        <span class=\"latex-formula\">\\(40\\,\\text{N}\\)</span>\n        solo nos dice que \n        <span class=\"latex-formula\">\\(f_s = 40\\,\\text{N}\\)</span>\n        en ese instante y que \n        <span class=\"latex-formula\">\\(f_{s,max}\\)</span>\n        es al menos \n        <span class=\"latex-formula\">\\(40\\,\\text{N}\\)</span>\n        . Con \n        <span class=\"latex-formula\">\\(N = mg = 10\\,\\text{kg} \\times 10\\,\\text{m/s}^2 = 100\\,\\text{N}\\)</span>\n        , sabemos que \n        <span class=\"latex-formula\">\\(40\\,\\text{N} \\le \\mu_s \\cdot 100\\,\\text{N}\\)</span>\n        , lo que implica \n        <span class=\"latex-formula\">\\(\\mu_s \\ge 0,4\\)</span>\n        . Dado que el problema no indica que el cuerpo esté a punto de moverse, no podemos determinar el valor exacto de \n        <span class=\"latex-formula\">\\(\\mu_s\\)</span>\n        , solo un límite inferior.",
+    "hints": [
+      "¿Cómo se comporta la fuerza de roce estático cuando un objeto está en reposo pero se le aplica una fuerza?",
+      "Si el cuerpo está en reposo, la fuerza de roce estático (\n        <span class=\"latex-formula\">\\(f_s\\)</span>\n        ) es igual y opuesta a la fuerza aplicada. Sin embargo, la fuerza de roce estático puede tomar cualquier valor hasta su máximo, \n        <span class=\"latex-formula\">\\(f_{s,max} = \\mu_s N\\)</span>\n        .",
+      "Puedes calcular \n        <span class=\"latex-formula\">\\(N\\)</span>\n        (\n        <span class=\"latex-formula\">\\(N=mg=100\\,\\text{N}\\)</span>\n        ) y con la fuerza aplicada (\n        <span class=\"latex-formula\">\\(40\\,\\text{N}\\)</span>\n        ), puedes determinar el valor mínimo que debe tener \n        <span class=\"latex-formula\">\\(\\mu_s\\)</span>\n        . ¿Este valor mínimo es el valor exacto del coeficiente de roce?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "7",
+    "internalId": "q-1759081715747-0.22564733625544386",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1759082047258-68dnx3cea74-Screenshot_20250928_144916.png",
+      "filename": "Screenshot_20250928_144916.png"
+    },
+    "id": "q-ai-cat-1759081715747-1-1"
+  },
+  {
+    "text": "Un cuerpo de \n        <span class=\"latex-formula\">\\(5\\,\\text{kg}\\)</span>\n        se encuentra, en un instante determinado, moviéndose con una aceleración de magnitud \n        <span class=\"latex-formula\">\\(12\\,\\text{m/s}^2\\)</span>\n        como muestra la figura (la magnitud aceleración de gravedad \n        <span class=\"latex-formula\">\\(10\\,\\text{m/s}^2\\)</span>\n        ). Al respecto y en ese instante es correcto decir que:",
+    "options": [
+      {
+        "text": "El resorte se encuentra comprimido."
+      },
+      {
+        "text": "El resorte se encuentra estirado."
+      },
+      {
+        "text": "El resorte se encuentra en equilibrio (estiramiento cero)."
+      },
+      {
+        "text": "La fuerza elástica tiene una magnitud de \n        <span class=\"latex-formula\">\\(50\\,\\text{N}\\)</span>\n        ."
+      },
+      {
+        "text": "La fuerza neta tiene una magnitud de \n        <span class=\"latex-formula\">\\(50\\,\\text{N}\\)</span>\n        ."
+      }
+    ],
+    "correct": 0,
+    "explanation": "La figura muestra una aceleración de \n        <span class=\"latex-formula\">\\(12\\,\\text{m/s}^2\\)</span>\n        dirigida hacia abajo. Aplicando la Segunda Ley de Newton (\n        <span class=\"latex-formula\">\\(\\Sigma F = ma\\)</span>\n        ) y definiendo la dirección hacia abajo como positiva: el peso (\n        <span class=\"latex-formula\">\\(mg = 5\\,\\text{kg} \\times 10\\,\\text{m/s}^2 = 50\\,\\text{N}\\)</span>\n        ) actúa hacia abajo. La fuerza neta es \n        <span class=\"latex-formula\">\\(ma = 5\\,\\text{kg} \\times 12\\,\\text{m/s}^2 = 60\\,\\text{N}\\)</span>\n        hacia abajo. Si \n        <span class=\"latex-formula\">\\(\\Sigma F = P + F_e\\)</span>\n        (donde \n        <span class=\"latex-formula\">\\(F_e\\)</span>\n        es la fuerza del resorte), entonces \n        <span class=\"latex-formula\">\\(60\\,\\text{N} = 50\\,\\text{N} + F_e\\)</span>\n        . Esto implica que \n        <span class=\"latex-formula\">\\(F_e = 10\\,\\text{N}\\)</span>\n        hacia abajo. Para que un resorte ubicado sobre el objeto ejerza una fuerza hacia abajo, debe estar comprimido.",
+    "hints": [
+      "¿Qué fuerzas actúan sobre el cuerpo verticalmente y cómo se relacionan con la aceleración según la Segunda Ley de Newton?",
+      "Establece un sistema de referencia (por ejemplo, positivo hacia abajo). Calcula el peso (\n        <span class=\"latex-formula\">\\(P = mg\\)</span>\n        ). Luego, calcula la fuerza neta necesaria para producir la aceleración dada (\n        <span class=\"latex-formula\">\\(F_{neta} = ma\\)</span>\n        ). La fuerza del resorte (\n        <span class=\"latex-formula\">\\(F_e\\)</span>\n        ) será la diferencia entre la fuerza neta y el peso.",
+      "Si el peso es \n        <span class=\"latex-formula\">\\(50\\,\\text{N}\\)</span>\n        hacia abajo y la fuerza neta es \n        <span class=\"latex-formula\">\\(60\\,\\text{N}\\)</span>\n        hacia abajo, entonces la fuerza del resorte debe ser \n        <span class=\"latex-formula\">\\(10\\,\\text{N}\\)</span>\n        hacia abajo. Para que un resorte que está encima del objeto empuje hacia abajo, ¿debe estar comprimido o estirado?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "8",
+    "internalId": "q-1759081715747-0.14227912862440895",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1759082047259-2dab1cm5ttm-Screenshot_20250928_145041.png",
+      "filename": "Screenshot_20250928_145041.png"
+    },
+    "id": "q-ai-cat-1759081715747-1-2"
+  },
+  {
+    "text": "Un par de cuerpos se encuentran unidos por una cuerda como muestra la figura. Sabiendo que la cuerda y polea son ideales, la superficie es horizontal con roce despreciable y la magnitud de la aceleración de gravedad son \n        <span class=\"latex-formula\">\\(10\\,\\text{m/s}^2\\)</span>\n        . ¿Cuál es la magnitud de la aceleración del sistema?",
+    "options": [
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(0\\,\\text{m/s}^2\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(10\\,\\text{m/s}^2\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(-10\\,\\text{m/s}^2\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(1\\,\\text{m/s}^2\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(-1\\,\\text{m/s}^2\\)</span>\n        "
+      }
+    ],
+    "correct": 3,
+    "explanation": "Para encontrar la aceleración del sistema, se considera la fuerza neta externa que lo mueve y se divide por la masa total que está siendo acelerada. La única fuerza externa que impulsa el movimiento es el peso del bloque colgante (asumiendo que es el de \n        <span class=\"latex-formula\">\\(1\\,\\text{kg}\\)</span>\n        , como es habitual en estos problemas): \n        <span class=\"latex-formula\">\\(P = mg = 1\\,\\text{kg} \\cdot 10\\,\\text{m/s}^2 = 10\\,\\text{N}\\)</span>\n        . La masa total en movimiento es la suma de ambas masas: \n        <span class=\"latex-formula\">\\(M_{total} = 1\\,\\text{kg} + 9\\,\\text{kg} = 10\\,\\text{kg}\\)</span>\n        . Aplicando la Segunda Ley de Newton al sistema: \n        <span class=\"latex-formula\">\\(a = F_{neta} / M_{total} = 10\\,\\text{N} / 10\\,\\text{kg} = 1\\,\\text{m/s}^2\\)</span>\n        .",
+    "hints": [
+      "¿Cuál es la fuerza neta que impulsa el movimiento de todo el sistema conectado, y cuál es la masa total que se está acelerando?",
+      "Considera el sistema como un todo. La única fuerza externa que provoca el movimiento es el peso del bloque colgante (asumiendo que es el de \n        <span class=\"latex-formula\">\\(1\\,\\text{kg}\\)</span>\n        ). La fuerza de fricción es despreciable. La masa total que se está moviendo es la suma de ambos bloques.",
+      "Calcula el peso del bloque colgante (\n        <span class=\"latex-formula\">\\(P = mg\\)</span>\n        ). Calcula la masa total del sistema (\n        <span class=\"latex-formula\">\\(M_{total}\\)</span>\n        ). Aplica la Segunda Ley de Newton para el sistema: \n        <span class=\"latex-formula\">\\(a = P_{\\text{colgante}} / M_{total}\\)</span>\n        ."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "9",
+    "internalId": "q-1759081715747-0.8529423393121984",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1759082047259-30y1otvd5ra-Screenshot_20250928_145050.png",
+      "filename": "Screenshot_20250928_145050.png"
+    },
+    "id": "q-ai-cat-1759081715747-1-3"
+  },
+  {
+    "text": "¿Cuál de las siguientes afirmaciones asociadas a características de capas de la Tierra en su modelo dinámico es correcta?",
+    "options": [
+      {
+        "text": "La mayor presión la poseen las capas más externas."
+      },
+      {
+        "text": "La endosfera es la capa que posee mayor dinámica convectiva."
+      },
+      {
+        "text": "Las capas gaseosas poseen mayor temperatura que las capas sólidas."
+      },
+      {
+        "text": "La astenosfera se encuentra a una mayor temperatura que la mesosfera."
+      },
+      {
+        "text": "La convección en la astenosfera incide en el movimiento de las placas tectónicas."
+      }
+    ],
+    "correct": 4,
+    "explanation": "El modelo dinámico describe las capas de la Tierra por su comportamiento mecánico. La astenosfera es una capa plástica y dúctil del manto superior sobre la cual \"flotan\" las placas litosféricas rígidas. Las corrientes de convección en esta capa, impulsadas por el calor del interior de la Tierra, son el motor principal del movimiento de las placas tectónicas.",
+    "hints": [
+      "¿Qué capa de la Tierra, en el modelo dinámico, es responsable del movimiento de las placas tectónicas?",
+      "Recuerda que la presión y la temperatura generalmente aumentan hacia el centro de la Tierra. La astenosfera es una capa 'plástica' dentro del manto.",
+      "Las corrientes de convección ocurren en el manto. La astenosfera, al ser menos rígida que la litosfera, es donde estas corrientes generan las fuerzas que mueven las placas tectónicas. ¿Cuál opción describe correctamente este fenómeno?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "10",
+    "internalId": "q-1759081715747-0.5613455276237024",
+    "id": "q-ai-cat-1759081715747-2-0"
+  },
+  {
+    "text": "La figura representa seis placas tectónicas, P, Q, R, S, T y U, cuyos bordes se mueven en las direcciones indicadas mediante flechas. En base a la teoría de la tectónica de placas, ¿cuál de las siguientes opciones presenta pares de placas asociadas correctamente al tipo de borde que existe entre ellas? <br> (Asuma que el movimiento de las flechas en el diagrama no explícito se corresponde con la opción correcta para los pares indicados.)",
+    "options": [
+      {
+        "text": "P-S: Convergente; R-U: Divergente; Q-R: Transformante"
+      },
+      {
+        "text": "P-S: Transformante; R-U: Convergente; Q-R: Divergente"
+      },
+      {
+        "text": "P-S: Divergente; R-U: Transformante; Q-R: Convergente"
+      },
+      {
+        "text": "P-S: Convergente; R-U: Transformante; Q-R: Divergente"
+      },
+      {
+        "text": "P-S: Divergente; R-U: Convergente; Q-R: Transformante"
+      }
+    ],
+    "correct": 4,
+    "explanation": "Para resolver este problema, se debe analizar el movimiento relativo entre los pares de placas indicados en cada opción y clasificarlo como convergente (chocan), divergente (se separan) o transformante (se deslizan lateralmente). La opción correcta es aquella donde las tres clasificaciones de los pares (P-S divergente, R-U convergente y Q-R transformante) coinciden con el tipo de movimiento de los bordes representados en el diagrama (implícito).",
+    "hints": [
+      "Define los movimientos característicos de los tres tipos de bordes de placa: Convergente (\n        <span class=\"latex-formula\">\\(\\rightarrow \\leftarrow\\)</span>\n        ), Divergente (\n        <span class=\"latex-formula\">\\(\\leftarrow \\rightarrow\\)</span>\n        ), y Transformante (\n        <span class=\"latex-formula\">\\(\\uparrow \\downarrow\\)</span>\n        ).",
+      "Analiza el movimiento de las flechas entre cada par de placas ofrecido en las opciones. Por ejemplo, si las flechas entre P y S se alejan, el borde es divergente.",
+      "Toma la opción que consideres correcta y verifica que los tres pares de placas listados correspondan con el tipo de borde correcto según las flechas de movimiento del diagrama. Por ejemplo, si P-S es divergente, R-U es convergente y Q-R es transformante, esa es la opción correcta."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "11",
+    "internalId": "q-1759081715747-0.6423300757908734",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1759082047259-wk9xa0n2uha-Screenshot_20250928_145157.png",
+      "filename": "Screenshot_20250928_145157.png"
+    },
+    "id": "q-ai-cat-1759081715747-2-1"
+  },
+  {
+    "text": "En el circuito de la figura, \n        <span class=\"latex-formula\">\\(R_1\\)</span>\n        equivale \n        <span class=\"latex-formula\">\\(2\\,\\Omega\\)</span>\n        y \n        <span class=\"latex-formula\">\\(R_2\\)</span>\n        a \n        <span class=\"latex-formula\">\\(4\\,\\Omega\\)</span>\n        . Si la fuente entrega \n        <span class=\"latex-formula\">\\(12\\,\\text{V}\\)</span>\n        , ¿cuál es la diferencia de potencial en la resistencia \n        <span class=\"latex-formula\">\\(R_2\\)</span>\n        ?",
+    "options": [
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(2\\,\\text{V}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(4\\,\\text{V}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(6\\,\\text{V}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(8\\,\\text{V}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(12\\,\\text{V}\\)</span>\n        "
+      }
+    ],
+    "correct": 3,
+    "explanation": "En un circuito en serie, la corriente (\n        <span class=\"latex-formula\">\\(I\\)</span>\n        ) es la misma para todos los componentes. Primero se calcula la resistencia total equivalente: \n        <span class=\"latex-formula\">\\(R_{eq} = R_1 + R_2 = 2\\,\\Omega + 4\\,\\Omega = 6\\,\\Omega\\)</span>\n        . Luego, la corriente total es \n        <span class=\"latex-formula\">\\(I = V_{total} / R_{eq} = 12\\,\\text{V} / 6\\,\\Omega = 2\\,\\text{A}\\)</span>\n        . Finalmente, la diferencia de potencial en \n        <span class=\"latex-formula\">\\(R_2\\)</span>\n        se calcula usando la Ley de Ohm: \n        <span class=\"latex-formula\">\\(V_2 = I \\cdot R_2 = 2\\,\\text{A} \\cdot 4\\,\\Omega = 8\\,\\text{V}\\)</span>\n        .",
+    "hints": [
+      "¿Cómo se comporta la corriente y el voltaje en un circuito en serie?",
+      "Primero, calcula la resistencia total equivalente (\n        <span class=\"latex-formula\">\\(R_{eq}\\)</span>\n        ) del circuito en serie. Luego, usa la Ley de Ohm para encontrar la corriente total (\n        <span class=\"latex-formula\">\\(I\\)</span>\n        ) que circula por el circuito. Recuerda que la corriente es la misma en cada resistencia en serie.",
+      "Con la corriente total (\n        <span class=\"latex-formula\">\\(I\\)</span>\n        ) y el valor de la resistencia \n        <span class=\"latex-formula\">\\(R_2\\)</span>\n        , puedes calcular la diferencia de potencial (\n        <span class=\"latex-formula\">\\(V_2\\)</span>\n        ) en \n        <span class=\"latex-formula\">\\(R_2\\)</span>\n        usando la Ley de Ohm: \n        <span class=\"latex-formula\">\\(V_2 = I \\cdot R_2\\)</span>\n        ."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "12",
+    "internalId": "q-1759081715747-0.4237947661826149",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1759082047259-jqpqexx9f7-Screenshot_20250928_145224.png",
+      "filename": "Screenshot_20250928_145224.png"
+    },
+    "id": "q-ai-cat-1759081715747-3-0"
+  },
+  {
+    "text": "En el circuito las resistencias \n        <span class=\"latex-formula\">\\(R_1\\)</span>\n        , \n        <span class=\"latex-formula\">\\(R_2\\)</span>\n        y \n        <span class=\"latex-formula\">\\(R_3\\)</span>\n        tienen valores de \n        <span class=\"latex-formula\">\\(3\\,\\Omega\\)</span>\n        , \n        <span class=\"latex-formula\">\\(9\\,\\Omega\\)</span>\n        y \n        <span class=\"latex-formula\">\\(1\\,\\Omega\\)</span>\n        respectivamente. Además, la fuente entrega un voltaje de \n        <span class=\"latex-formula\">\\(81\\,\\text{V}\\)</span>\n        y A1 y A2 son amperímetros. Al respecto se puede decir que:",
+    "options": [
+      {
+        "text": "El amperímetro A1 marca \n        <span class=\"latex-formula\">\\(39\\,\\text{A}\\)</span>\n        ."
+      },
+      {
+        "text": "El amperímetro A2 marca \n        <span class=\"latex-formula\">\\(27\\,\\text{A}\\)</span>\n        ."
+      },
+      {
+        "text": "El amperímetro A1 marca \n        <span class=\"latex-formula\">\\(27\\,\\text{A}\\)</span>\n        ."
+      },
+      {
+        "text": "El amperímetro A1 marca \n        <span class=\"latex-formula\">\\(90\\,\\text{A}\\)</span>\n        ."
+      },
+      {
+        "text": "El amperímetro A2 marca \n        <span class=\"latex-formula\">\\(12\\,\\text{A}\\)</span>\n        "
+      }
+    ],
+    "correct": 2,
+    "explanation": "En un circuito en paralelo, el voltaje es el mismo para cada rama y es igual al de la fuente (\n        <span class=\"latex-formula\">\\(81\\,\\text{V}\\)</span>\n        ). El amperímetro A1 mide la corriente que pasa solo por \n        <span class=\"latex-formula\">\\(R_1\\)</span>\n        . Aplicando la Ley de Ohm a esa rama: \n        <span class=\"latex-formula\">\\(I_1 = V_{fuente} / R_1 = 81\\,\\text{V} / 3\\,\\Omega = 27\\,\\text{A}\\)</span>\n        . El amperímetro A2 mide la corriente que pasa solo por \n        <span class=\"latex-formula\">\\(R_3\\)</span>\n        : \n        <span class=\"latex-formula\">\\(I_3 = V_{fuente} / R_3 = 81\\,\\text{V} / 1\\,\\Omega = 81\\,\\text{A}\\)</span>\n        . Por lo tanto, la opción correcta es que el amperímetro A1 marca \n        <span class=\"latex-formula\">\\(27\\,\\text{A}\\)</span>\n        .",
+    "hints": [
+      "¿Qué magnitud eléctrica es constante en todos los componentes de un circuito en paralelo?",
+      "En un circuito en paralelo, la diferencia de potencial (voltaje) a través de cada rama es la misma e igual a la tensión de la fuente. Usa la Ley de Ohm (\n        <span class=\"latex-formula\">\\(I = V/R\\)</span>\n        ) para calcular la corriente en cada rama de forma independiente.",
+      "El amperímetro A1 mide la corriente a través de \n        <span class=\"latex-formula\">\\(R_1\\)</span>\n        . Calcula \n        <span class=\"latex-formula\">\\(I_1 = V_{fuente} / R_1\\)</span>\n        . El amperímetro A2 mide la corriente a través de \n        <span class=\"latex-formula\">\\(R_3\\)</span>\n        . Calcula \n        <span class=\"latex-formula\">\\(I_3 = V_{fuente} / R_3\\)</span>\n        . Compara tus resultados con las opciones."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "13",
+    "internalId": "q-1759081715747-0.4221970747323137",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1759082047259-as13t60wnpr-Screenshot_20250928_145234.png",
+      "filename": "Screenshot_20250928_145234.png"
+    },
+    "id": "q-ai-cat-1759081715747-3-1"
+  },
+  {
+    "text": "Elemento del circuito eléctrico que permite la conexión y desconexión de elementos o ramas del propio circuito, este puede funcionar mediante varios mecanismos, tales como: placas bimetálicas que regulan la corriente, resistencia variable o simplemente ser accionados mecánicamente. ¿A qué elemento de una instalación corresponde la descripción anterior?",
+    "options": [
+      {
+        "text": "Toma de corriente."
+      },
+      {
+        "text": "Interruptor."
+      },
+      {
+        "text": "Conexión a tierra."
+      },
+      {
+        "text": "Interruptor diferencial."
+      },
+      {
+        "text": "Enchufe."
+      }
+    ],
+    "correct": 1,
+    "explanation": "La descripción proporcionada define la función fundamental de un interruptor: abrir y cerrar un circuito para controlar el flujo de corriente. Aunque se mencionan mecanismos específicos (como placas bimetálicas para termostatos o fusibles, o resistencias variables para dimmers), el término general que engloba a todos estos dispositivos con la función primaria de conexión y desconexión es \"interruptor\".",
+    "hints": [
+      "¿Cuál es el componente más básico en un circuito que tiene la función de abrir o cerrar el paso de la corriente?",
+      "Analiza la función principal descrita: 'permitir la conexión y desconexión de elementos o ramas'. Piensa en dispositivos que realizan esta acción en el día a día.",
+      "Los mecanismos mencionados (placas bimetálicas, resistencia variable, accionamiento mecánico) son diferentes formas en que este elemento puede operar. ¿Qué palabra general abarca todas estas funciones de control de flujo?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "14",
+    "internalId": "q-1759081715747-0.6615124194367143",
+    "id": "q-ai-cat-1759081715747-3-2"
+  },
+  {
+    "text": "El circuito representado en la figura consta de una batería de \n        <span class=\"latex-formula\">\\(7\\,\\text{V}\\)</span>\n        y cuatro resistencias, cuyas magnitudes y formas de conexión se encuentran indicados en ella. Si la diferencia de potencial entre los puntos Q y P es \n        <span class=\"latex-formula\">\\(4\\,\\text{V}\\)</span>\n        , y la resistencia equivalente entre los puntos T y S que no incluye a la batería es de \n        <span class=\"latex-formula\">\\(3\\,\\Omega\\)</span>\n        . ¿cuál es la corriente total que circula por el circuito?",
+    "options": [
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(1\\,\\text{A}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(2\\,\\text{A}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(3\\,\\text{A}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(4\\,\\text{A}\\)</span>\n        "
+      },
+      {
+        "text": "\n        <span class=\"latex-formula\">\\(7\\,\\text{A}\\)</span>\n        "
+      }
+    ],
+    "correct": 0,
+    "explanation": "El circuito está compuesto por dos bloques de resistencias conectados en serie. El primer bloque (entre T y S) tiene una resistencia equivalente \n        <span class=\"latex-formula\">\\(R_{TS} = 3\\,\\Omega\\)</span>\n        . Se asume que este bloque está compuesto por una resistencia \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        en serie con dos \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        en paralelo, de modo que \n        <span class=\"latex-formula\">\\(R_{TS} = R_0 + (R_0 || R_0) = R_0 + R_0/2 = (3/2)R_0\\)</span>\n        . Dado que \n        <span class=\"latex-formula\">\\(R_{TS} = 3\\,\\Omega\\)</span>\n        , entonces \n        <span class=\"latex-formula\">\\(R_0 = 2\\,\\Omega\\)</span>\n        . El segundo bloque (entre S y P) está formado por dos resistencias \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        en serie, lo que da \n        <span class=\"latex-formula\">\\(R_{SP} = 2R_0 = 2(2\\,\\Omega) = 4\\,\\Omega\\)</span>\n        . La resistencia total del circuito es la suma de los bloques en serie: \n        <span class=\"latex-formula\">\\(R_{total} = R_{TS} + R_{SP} = 3\\,\\Omega + 4\\,\\Omega = 7\\,\\Omega\\)</span>\n        . La corriente total es \n        <span class=\"latex-formula\">\\(I_{total} = V_{fuente} / R_{total} = 7\\,\\text{V} / 7\\,\\Omega = 1\\,\\text{A}\\)</span>\n        . El dato \n        <span class=\"latex-formula\">\\(V_{QP} = 4\\,\\text{V}\\)</span>\n        es consistente, ya que corresponde a la caída de tensión en \n        <span class=\"latex-formula\">\\(R_{SP}\\)</span>\n        , \n        <span class=\"latex-formula\">\\(I_{total} \\cdot R_{SP} = 1\\,\\text{A} \\cdot 4\\,\\Omega = 4\\,\\text{V}\\)</span>\n        .",
+    "hints": [
+      "El circuito tiene dos bloques de resistencias en serie. El primer bloque (T a S) tiene una resistencia equivalente de \n        <span class=\"latex-formula\">\\(3\\,\\Omega\\)</span>\n        . El segundo bloque (S a P) se infiere que es \n        <span class=\"latex-formula\">\\(2R_0\\)</span>\n        . Usa la información de \n        <span class=\"latex-formula\">\\(R_{TS}\\)</span>\n        para encontrar el valor de \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        .",
+      "Calcula la resistencia equivalente del primer bloque (\n        <span class=\"latex-formula\">\\(R_{TS}\\)</span>\n        ) usando la configuración de \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        en serie con el paralelo de \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        y \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        . Resuelve para \n        <span class=\"latex-formula\">\\(R_0\\)</span>\n        . Luego, calcula la resistencia del segundo bloque \n        <span class=\"latex-formula\">\\(R_{SP} = 2R_0\\)</span>\n        .",
+      "Finalmente, calcula la resistencia total del circuito sumando las resistencias equivalentes de ambos bloques (\n        <span class=\"latex-formula\">\\(R_{total} = R_{TS} + R_{SP}\\)</span>\n        ). Con el voltaje de la fuente (\n        <span class=\"latex-formula\">\\(7\\,\\text{V}\\)</span>\n        ) y la resistencia total, puedes encontrar la corriente total del circuito usando la Ley de Ohm: \n        <span class=\"latex-formula\">\\(I_{total} = V_{fuente} / R_{total}\\)</span>\n        ."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "15",
+    "internalId": "q-1759081715747-0.8247890070809145",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1759082047259-yzc1x1h32v-Screenshot_20250928_145245.png",
+      "filename": "Screenshot_20250928_145245.png"
+    },
+    "id": "q-ai-cat-1759081715747-3-3"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1759081715747-0",
+    "title": "Ondas y Óptica",
+    "description": " <p>Esta sección aborda conceptos fundamentales de las <strong>ondas</strong>, incluyendo su propagación y las propiedades de la luz.</p> <ul> <li><strong>Ecuación Fundamental de Onda:</strong> La relación entre la velocidad de propagación (\n        <span class=\"latex-formula\">\\(v\\)</span>\n        ), la longitud de onda (\n        <span class=\"latex-formula\">\\(\\lambda\\)</span>\n        ) y la frecuencia (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) es esencial: \n        <span class=\"latex-formula\">\\(v = \\lambda f\\)</span>\n        . Al cambiar de medio, la <strong>frecuencia (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) permanece constante</strong>, mientras que la velocidad (\n        <span class=\"latex-formula\">\\(v\\)</span>\n        ) y la longitud de onda (\n        <span class=\"latex-formula\">\\(\\lambda\\)</span>\n        ) pueden cambiar.</li> <li><strong>Óptica Geométrica - Espejos Cóncavos:</strong> La formación de imágenes en espejos cóncavos depende de la posición del objeto respecto al foco (\n        <span class=\"latex-formula\">\\(f\\)</span>\n        ) y al centro de curvatura (\n        <span class=\"latex-formula\">\\(C = 2f\\)</span>\n        ). Un objeto situado entre \n        <span class=\"latex-formula\">\\(f\\)</span>\n        y \n        <span class=\"latex-formula\">\\(C\\)</span>\n        formará una imagen <strong>real, invertida y de mayor tamaño</strong>.</li> <li><strong>Óptica Geométrica - Refracción (Ley de Snell):</strong> Cuando la luz pasa de un medio a otro, su dirección cambia si los índices de refracción son diferentes. La <strong>Ley de Snell</strong> se expresa como \n        <span class=\"latex-formula\">\\(n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2\\)</span>\n        . Si la luz pasa de un medio menos denso a uno más denso (es decir, de un \n        <span class=\"latex-formula\">\\(n\\)</span>\n        menor a uno mayor), el rayo se <strong>dobla hacia la normal</strong>, y su velocidad disminuye (\n        <span class=\"latex-formula\">\\(n = c/v\\)</span>\n        ).</li> <li><strong>Óptica - Percepción del Color:</strong> El color que percibimos de un objeto es la longitud de onda de luz que este <strong>refleja</strong>. Si un objeto solo puede reflejar el color rojo y se le ilumina con luz azul, absorberá la luz azul y no reflejará ninguna luz visible, por lo que se verá <strong>negro</strong>.</li> </ul> ",
+    "summaryKey": "ai-cat-1759081715747-0",
+    "problem_ids": [
+      "q-ai-cat-1759081715747-0-0",
+      "q-ai-cat-1759081715747-0-1",
+      "q-ai-cat-1759081715747-0-2",
+      "q-ai-cat-1759081715747-0-3",
+      "q-ai-cat-1759081715747-0-4"
+    ]
+  },
+  {
+    "id": "ai-cat-1759081715747-1",
+    "title": "Mecánica (Dinámica y Fricción)",
+    "description": " <p>Esta sección se centra en la <strong>dinámica del movimiento</strong> y las <strong>fuerzas de fricción</strong>, aplicando las Leyes de Newton a diversos escenarios.</p> <ul> <li><strong>Segunda Ley de Newton:</strong> La fuerza neta (\n        <span class=\"latex-formula\">\\(\\Sigma F\\)</span>\n        ) que actúa sobre un objeto es igual al producto de su masa (\n        <span class=\"latex-formula\">\\(m\\)</span>\n        ) y su aceleración (\n        <span class=\"latex-formula\">\\(a\\)</span>\n        ): \n        <span class=\"latex-formula\">\\(\\Sigma F = ma\\)</span>\n        . Esto es fundamental para analizar el movimiento y las fuerzas.</li> <li><strong>Fuerza de Roce Cinético (\n        <span class=\"latex-formula\">\\(f_k\\)</span>\n        ):</strong> Se opone al movimiento de un objeto cuando este ya está en movimiento. Su magnitud es proporcional a la fuerza normal (\n        <span class=\"latex-formula\">\\(N\\)</span>\n        ) que la superficie ejerce sobre el objeto: \n        <span class=\"latex-formula\">\\(f_k = \\mu_k N\\)</span>\n        , donde \n        <span class=\"latex-formula\">\\(\\mu_k\\)</span>\n        es el coeficiente de roce cinético. En un plano horizontal, \n        <span class=\"latex-formula\">\\(N = mg\\)</span>\n        .</li> <li><strong>Fuerza de Roce Estático (\n        <span class=\"latex-formula\">\\(f_s\\)</span>\n        ):</strong> Actúa para evitar el inicio del movimiento. Es una fuerza variable que se ajusta para ser igual y opuesta a la fuerza aplicada, hasta un valor máximo: \n        <span class=\"latex-formula\">\\(f_{s,max} = \\mu_s N\\)</span>\n        . Si un objeto está en reposo bajo una fuerza aplicada, la fuerza de roce estático es igual a esa fuerza aplicada, pero no necesariamente su valor máximo. Por lo tanto, el coeficiente de roce estático (\n        <span class=\"latex-formula\">\\(\\mu_s\\)</span>\n        ) solo se puede determinar si el objeto está <strong>a punto de moverse</strong> o ya en movimiento.</li> <li><strong>Ley de Hooke (Fuerza Elástica):</strong> La fuerza ejercida por un resorte (\n        <span class=\"latex-formula\">\\(F_e\\)</span>\n        ) es proporcional a su deformación (\n        <span class=\"latex-formula\">\\(x\\)</span>\n        ): \n        <span class=\"latex-formula\">\\(F_e = kx\\)</span>\n        . Es importante considerar la dirección de la fuerza elástica; si un resorte empuja un objeto, está comprimido; si lo jala, está estirado.</li> <li><strong>Sistemas de Masas Conectadas:</strong> Para analizar sistemas con poleas y cuerdas ideales, se puede aplicar la Segunda Ley de Newton al sistema completo. La fuerza neta que impulsa el sistema se divide por la masa total que está siendo acelerada.</li> </ul> ",
+    "summaryKey": "ai-cat-1759081715747-1",
+    "problem_ids": [
+      "q-ai-cat-1759081715747-1-0",
+      "q-ai-cat-1759081715747-1-1",
+      "q-ai-cat-1759081715747-1-2",
+      "q-ai-cat-1759081715747-1-3"
+    ]
+  },
+  {
+    "id": "ai-cat-1759081715747-2",
+    "title": "Ciencias de la Tierra",
+    "description": " <p>Esta sección explora el <strong>modelo dinámico de las capas de la Tierra</strong> y los principios de la <strong>tectónica de placas</strong>.</p> <ul> <li><strong>Estructura Dinámica de la Tierra:</strong> La Tierra se divide en capas con diferentes propiedades mecánicas. La <strong>astenosfera</strong> es una capa plástica y semifluida del manto superior. Es crucial porque sobre ella \"flotan\" y se mueven las placas litosféricas rígidas.</li> <li><strong>Convección en la Astenosfera:</strong> El calor proveniente del núcleo y manto inferior genera <strong>corrientes de convección</strong> en la astenosfera. Estas corrientes son el principal motor que impulsa el <strong>movimiento de las placas tectónicas</strong> en la superficie.</li> <li><strong>Tectónica de Placas - Tipos de Bordes:</strong> Los bordes de las placas se clasifican según el movimiento relativo entre ellas: <ul> <li><strong>Bordes Divergentes (\n        <span class=\"latex-formula\">\\(\\leftarrow \\rightarrow\\)</span>\n        ):</strong> Las placas se separan, creando nueva corteza.</li> <li><strong>Bordes Convergentes (\n        <span class=\"latex-formula\">\\(\\rightarrow \\leftarrow\\)</span>\n        ):</strong> Las placas chocan, lo que puede resultar en subducción o colisión continental.</li> <li><strong>Bordes Transformantes (\n        <span class=\"latex-formula\">\\(\\uparrow \\downarrow\\)</span>\n        ):</strong> Las placas se deslizan lateralmente una respecto a la otra, sin crear ni destruir corteza.</li> </ul> </li> </ul> ",
+    "summaryKey": "ai-cat-1759081715747-2",
+    "problem_ids": [
+      "q-ai-cat-1759081715747-2-0",
+      "q-ai-cat-1759081715747-2-1"
+    ]
+  },
+  {
+    "id": "ai-cat-1759081715747-3",
+    "title": "Circuitos Eléctricos",
+    "description": " <p>Esta sección cubre los principios fundamentales de los <strong>circuitos eléctricos</strong>, incluyendo la Ley de Ohm y el comportamiento de resistencias en serie y paralelo, así como la función de componentes básicos.</p> <ul> <li><strong>Ley de Ohm:</strong> Relaciona el voltaje (\n        <span class=\"latex-formula\">\\(V\\)</span>\n        ), la corriente (\n        <span class=\"latex-formula\">\\(I\\)</span>\n        ) y la resistencia (\n        <span class=\"latex-formula\">\\(R\\)</span>\n        ): \n        <span class=\"latex-formula\">\\(V = IR\\)</span>\n        .</li> <li><strong>Resistencias en Serie:</strong> <ul> <li>La <strong>corriente (\n        <span class=\"latex-formula\">\\(I\\)</span>\n        ) es la misma</strong> a través de cada resistencia.</li> <li>El <strong>voltaje total</strong> es la suma de los voltajes individuales: \n        <span class=\"latex-formula\">\\(V_{total} = V_1 + V_2 + \\dots\\)</span>\n        .</li> <li>La <strong>resistencia equivalente (\n        <span class=\"latex-formula\">\\(R_{eq}\\)</span>\n        )</strong> es la suma de las resistencias individuales: \n        <span class=\"latex-formula\">\\(R_{eq} = R_1 + R_2 + \\dots\\)</span>\n        .</li> </ul> </li> <li><strong>Resistencias en Paralelo:</strong> <ul> <li>El <strong>voltaje (\n        <span class=\"latex-formula\">\\(V\\)</span>\n        ) es el mismo</strong> a través de cada rama y es igual al voltaje de la fuente.</li> <li>La <strong>corriente total</strong> es la suma de las corrientes en cada rama: \n        <span class=\"latex-formula\">\\(I_{total} = I_1 + I_2 + \\dots\\)</span>\n        .</li> <li>La <strong>resistencia equivalente (\n        <span class=\"latex-formula\">\\(R_{eq}\\)</span>\n        )</strong> se calcula como: \n        <span class=\"latex-formula\">\\(1/R_{eq} = 1/R_1 + 1/R_2 + \\dots\\)</span>\n        . Para dos resistencias, \n        <span class=\"latex-formula\">\\(R_{eq} = (R_1 R_2) / (R_1 + R_2)\\)</span>\n        .</li> </ul> </li> <li><strong>Circuitos Mixtos:</strong> Se resuelven combinando las reglas de serie y paralelo para reducir el circuito a una resistencia equivalente total.</li> <li><strong>Componentes Eléctricos:</strong> Un <strong>interruptor</strong> es un dispositivo diseñado para abrir o cerrar un circuito, controlando el flujo de corriente.</li> </ul> ",
+    "summaryKey": "ai-cat-1759081715747-3",
+    "problem_ids": [
+      "q-ai-cat-1759081715747-3-0",
+      "q-ai-cat-1759081715747-3-1",
+      "q-ai-cat-1759081715747-3-2",
+      "q-ai-cat-1759081715747-3-3"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const hintsEl = document.getElementById('hints-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            hintsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = renderDiagram(problem.diagram);
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+
+            if (problem.hints && problem.hints.length > 0) {
+                problem.hints.forEach((hint, i) => {
+                    const button = document.createElement('button');
+                    button.className = 'hint-button';
+                    button.textContent = `💡 Revelar Pista ${i + 1}`;
+                    button.dataset.hintIndex = i;
+                    if (i > 0) {
+                        button.disabled = true;
+                    }
+                    button.onclick = (e) => {
+                        const clickedButton = e.currentTarget;
+                        const hintContent = document.createElement('div');
+                        hintContent.className = 'hint-content';
+                        hintContent.innerHTML = hint;
+                        clickedButton.replaceWith(hintContent);
+                        
+                        const nextHintButton = hintsEl.querySelector('.hint-button');
+                        if (nextHintButton) {
+                            nextHintButton.disabled = false;
+                        }
+                        renderMath();
+                    };
+                    hintsEl.appendChild(button);
+                });
+            }
+
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${renderDiagram(option.diagram)}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
